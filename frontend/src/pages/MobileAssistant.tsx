@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Clock, Globe2, Link2, Loader2, RefreshCw, ShieldCheck, Smartphone, Trash2 } from 'lucide-react'
+import { Clock, Download, ExternalLink, Globe2, Link2, Loader2, RefreshCw, ShieldCheck, Smartphone, Trash2 } from 'lucide-react'
 import { toast } from 'react-hot-toast'
 import QRCode from 'qrcode'
 
@@ -16,6 +16,9 @@ import {
   type MobileLinkAgentStatus,
   type MobilePairing,
 } from '../api/mobile'
+
+// Always the newest published Android build (APK + SHA-256 file).
+const EASYPI_MOBILE_RELEASES_URL = 'https://github.com/NewNetGuard/EasyPi-Mobile/releases/latest'
 
 function parseServerUtc(value: string): Date {
   // EasyPi stores timestamps as naive UTC. Accept older API responses that did
@@ -191,6 +194,30 @@ export default function MobileAssistant() {
           {pairingError}. Please try again.
         </div>
       )}
+
+      <section className="rounded-2xl border border-sky-500/30 bg-sky-500/5 p-5 md:p-7">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex items-center gap-2">
+              <Download className="h-5 w-5 text-sky-500" />
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Install EasyPi Mobile on Android</h2>
+            </div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              The Mobile Assistant works through the EasyPi Mobile app. Download the APK from the latest GitHub release and install it on your Android phone, then press <span className="font-medium text-gray-700 dark:text-gray-200">Add phone</span> and scan the QR code with the app.
+            </p>
+            <div className="break-all font-mono text-sm text-gray-700 dark:text-gray-200">{EASYPI_MOBILE_RELEASES_URL}</div>
+          </div>
+          <a
+            href={EASYPI_MOBILE_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          >
+            <ExternalLink className="h-4 w-4" />
+            Download from GitHub
+          </a>
+        </div>
+      </section>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-dark-700 dark:bg-dark-900 md:p-7">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
